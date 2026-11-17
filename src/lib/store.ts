@@ -3,12 +3,17 @@
 // unreachable, so the public site never goes blank.
 import { Redis } from "@upstash/redis";
 import bundledEntries from "../../data/cad-files.json";
+import { MECHANISM_TAGS } from "./constants";
+import { slugify } from "./slug";
 import type { CadEntry, PendingSubmission } from "./types";
 
 const ENTRIES_KEY = "cad:entries"; // hash: id -> CadEntry
 const ORDER_KEY = "cad:order"; // list of ids, display order (first = shown first)
 const PENDING_KEY = "cad:pending"; // hash: id -> PendingSubmission
 const VIEWS_KEY = "cad:views"; // hash: id -> view count, separate from ENTRIES_KEY so hincrby stays atomic
+const CATEGORIES_KEY = "cad:categories"; // list of category names, display order (admin-managed)
+const CATEGORY_REDIRECTS_KEY = "cad:category-redirects"; // hash: old slug -> current slug, for renamed categories
+const CATEGORY_FALLBACK = "Misc"; // where a file lands if its only category is deleted
 const thumbKey = (id: string) => `cad:thumb:${id}`; // fetched Onshape thumbnail, base64
 
 let client: Redis | null | undefined;
@@ -164,6 +169,129 @@ export async function getViewCounts(ids: string[]): Promise<Record<string, numbe
 
 export async function incrementViewCount(id: string): Promise<number> {
   return requireRedis().hincrby(VIEWS_KEY, id, 1);
+}
+
+// The admin-managed category list. Seeded from the hardcoded MECHANISM_TAGS
+// the first time it's read, so it starts out identical to what the site
+// already showed; from then on Redis is the source of truth and MECHANISM_TAGS
+// is only a fallback if Redis is unreachable.
+export async function getCategories(): Promise<string[]> {
+  const redis = getRedis();
+  if (!redis) return MECHANISM_TAGS;
+  try {
+    const existing = await redis.lrange<string>(CATEGORIES_KEY, 0, -1);
+    if (existing.length > 0) return existing;
+    await redis.rpush(CATEGORIES_KEY, ...MECHANISM_TAGS);
+    return MECHANISM_TAGS;
+  } catch (err) {
+    console.error("[store] Redis category read failed, falling back to the static list:", err);
+    return MECHANISM_TAGS;
+  }
+}
+
+// A slug that no longer matches any current category is checked against this
+// before giving up, so a rename's old URL keeps working.
+export async function getCategoryRedirectSlug(oldSlug: string): Promise<string | null> {
+  const redis = getRedis();
+  if (!redis) return null;
+  try {
+    return (await redis.hget<string>(CATEGORY_REDIRECTS_KEY, oldSlug)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function countFilesUsingCategory(name: string): Promise<number> {
+  const entries = await getEntries();
+  return entries.filter((e) => e.tags.includes(name)).length;
+}
+
+type CategoryResult = { ok: true; filesUpdated: number } | { ok: false; error: string };
+
+export async function addCategory(name: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const trimmed = name.trim();
+  if (!trimmed) return { ok: false, error: "Name is required." };
+  if (trimmed.length > 60) return { ok: false, error: "Keep the name under 60 characters." };
+
+  const categories = await getCategories();
+  if (categories.some((c) => c.toLowerCase() === trimmed.toLowerCase())) {
+    return { ok: false, error: "That category already exists." };
+  }
+  if (categories.some((c) => slugify(c) === slugify(trimmed))) {
+    return { ok: false, error: "That name's URL would collide with an existing category." };
+  }
+
+  await requireRedis().rpush(CATEGORIES_KEY, trimmed);
+  return { ok: true };
+}
+
+// Renames the category everywhere it's used and records a slug redirect
+// (collapsing any earlier redirect that pointed at this category's old slug,
+// so a chain of renames never needs more than one hop).
+export async function renameCategory(oldName: string, newName: string): Promise<CategoryResult> {
+  const trimmed = newName.trim();
+  if (!trimmed) return { ok: false, error: "Name is required." };
+  if (trimmed.length > 60) return { ok: false, error: "Keep the name under 60 characters." };
+  if (oldName === CATEGORY_FALLBACK && trimmed !== CATEGORY_FALLBACK) {
+    return { ok: false, error: `"${CATEGORY_FALLBACK}" can't be renamed - it's the fallback for files that lose their last category.` };
+  }
+
+  const categories = await getCategories();
+  const idx = categories.indexOf(oldName);
+  if (idx === -1) return { ok: false, error: "That category no longer exists." };
+  if (trimmed.toLowerCase() !== oldName.toLowerCase() && categories.some((c, i) => i !== idx && c.toLowerCase() === trimmed.toLowerCase())) {
+    return { ok: false, error: "Another category already has that name." };
+  }
+
+  const redis = requireRedis();
+  await redis.lset(CATEGORIES_KEY, idx, trimmed);
+
+  const entries = await getEntries();
+  const touched = entries.filter((e) => e.tags.includes(oldName) || e.primaryCategory === oldName);
+  for (const entry of touched) {
+    const tags = entry.tags.map((t) => (t === oldName ? trimmed : t));
+    const primaryCategory = entry.primaryCategory === oldName ? trimmed : entry.primaryCategory;
+    await updateEntry({ ...entry, tags, primaryCategory });
+  }
+
+  const oldSlug = slugify(oldName);
+  const newSlug = slugify(trimmed);
+  if (oldSlug !== newSlug) {
+    const existingRedirects = (await redis.hgetall<Record<string, string>>(CATEGORY_REDIRECTS_KEY)) ?? {};
+    const updates: Record<string, string> = { [oldSlug]: newSlug };
+    for (const [fromSlug, toSlug] of Object.entries(existingRedirects)) {
+      if (toSlug === oldSlug) updates[fromSlug] = newSlug;
+    }
+    await redis.hset(CATEGORY_REDIRECTS_KEY, updates);
+  }
+
+  return { ok: true, filesUpdated: touched.length };
+}
+
+// Removes the category and strips it from every file that had it. A file
+// left with no other tag falls back to CATEGORY_FALLBACK ("Misc") rather
+// than being left with an invalid primaryCategory.
+export async function deleteCategory(name: string): Promise<CategoryResult> {
+  if (name === CATEGORY_FALLBACK) {
+    return { ok: false, error: `"${CATEGORY_FALLBACK}" can't be deleted - it's the fallback for files that lose their last category.` };
+  }
+  const categories = await getCategories();
+  if (!categories.includes(name)) return { ok: false, error: "That category no longer exists." };
+
+  const redis = requireRedis();
+  await redis.lrem(CATEGORIES_KEY, 0, name);
+
+  const entries = await getEntries();
+  const touched = entries.filter((e) => e.tags.includes(name) || e.primaryCategory === name);
+  for (const entry of touched) {
+    const remaining = entry.tags.filter((t) => t !== name);
+    const orphaned = remaining.length === 0;
+    const tags = orphaned ? [CATEGORY_FALLBACK] : remaining;
+    const primaryCategory = entry.primaryCategory === name ? (orphaned ? CATEGORY_FALLBACK : remaining[0]) : entry.primaryCategory;
+    await updateEntry({ ...entry, tags, primaryCategory });
+  }
+
+  return { ok: true, filesUpdated: touched.length };
 }
 
 // Fixed-window counter, used to throttle the public submit endpoint and

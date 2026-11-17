@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import ThemeToggle from "../ThemeToggle";
 import EntryEditor, { type EntryValues } from "./EntryEditor";
+import CategoryManager from "./CategoryManager";
 import { BTN_OUTLINE, BTN_SOLID, INPUT } from "./adminStyles";
 import { formatSeasonLabel } from "@/lib/constants";
 import { normalizeUrl } from "@/lib/validation";
@@ -15,11 +16,13 @@ type Send = (path: string, body: Record<string, unknown>, successText: string) =
 function PendingCard({
   submission,
   duplicateOf,
+  categories,
   busy,
   send,
 }: {
   submission: PendingSubmission;
   duplicateOf: CadEntry | undefined;
+  categories: string[];
   busy: boolean;
   send: Send;
 }) {
@@ -108,6 +111,7 @@ function PendingCard({
         <div className="mt-4">
           <EntryEditor
             id={submission.id}
+            categories={categories}
             initial={{
               kind: submission.kind,
               title: submission.title ?? "",
@@ -129,7 +133,7 @@ function PendingCard({
   );
 }
 
-function LibraryRow({ entry, busy, send }: { entry: CadEntry; busy: boolean; send: Send }) {
+function LibraryRow({ entry, categories, busy, send }: { entry: CadEntry; categories: string[]; busy: boolean; send: Send }) {
   const [confirming, setConfirming] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draftId, setDraftId] = useState("");
@@ -202,6 +206,7 @@ function LibraryRow({ entry, busy, send }: { entry: CadEntry; busy: boolean; sen
           <EntryEditor
             key={draftId}
             id={draftId}
+            categories={categories}
             initial={{
               kind: entry.kind,
               title: entry.title,
@@ -235,6 +240,7 @@ function LibrarySection({
   id,
   title,
   entries,
+  categories,
   placeholder,
   emptyText,
   busy,
@@ -243,6 +249,7 @@ function LibrarySection({
   id: string;
   title: string;
   entries: CadEntry[];
+  categories: string[];
   placeholder: string;
   emptyText: string;
   busy: boolean;
@@ -273,7 +280,7 @@ function LibrarySection({
       </div>
       <ul className="mt-3 max-h-[70vh] overflow-y-auto rounded-md border border-border bg-surface px-4">
         {matches.map((e) => (
-          <LibraryRow key={e.id} entry={e} busy={busy} send={send} />
+          <LibraryRow key={e.id} entry={e} categories={categories} busy={busy} send={send} />
         ))}
         {matches.length === 0 && <li className="py-6 text-center text-sm text-text-muted">{emptyText}</li>}
       </ul>
@@ -281,7 +288,17 @@ function LibrarySection({
   );
 }
 
-export default function AdminPanel({ pending, entries }: { pending: PendingSubmission[]; entries: CadEntry[] }) {
+export default function AdminPanel({
+  pending,
+  entries,
+  categories,
+  categoryCounts,
+}: {
+  pending: PendingSubmission[];
+  entries: CadEntry[];
+  categories: string[];
+  categoryCounts: Record<string, number>;
+}) {
   const router = useRouter();
   const [notice, setNotice] = useState<Notice>(null);
   const [busy, setBusy] = useState(false);
@@ -364,6 +381,9 @@ export default function AdminPanel({ pending, entries }: { pending: PendingSubmi
         <a href="#resources" className="text-accent underline-offset-2 hover:underline">
           Resources ({resourceEntries.length})
         </a>
+        <a href="#categories" className="text-accent underline-offset-2 hover:underline">
+          Categories ({categories.length})
+        </a>
       </nav>
 
       {notice && (
@@ -392,7 +412,14 @@ export default function AdminPanel({ pending, entries }: { pending: PendingSubmi
             </p>
             <ul className="mt-3 grid gap-3">
               {pending.map((s) => (
-                <PendingCard key={s.id} submission={s} duplicateOf={byUrl.get(normalizeUrl(s.cadUrl))} busy={busy} send={send} />
+                <PendingCard
+                  key={s.id}
+                  submission={s}
+                  duplicateOf={byUrl.get(normalizeUrl(s.cadUrl))}
+                  categories={categories}
+                  busy={busy}
+                  send={send}
+                />
               ))}
             </ul>
           </>
@@ -406,6 +433,7 @@ export default function AdminPanel({ pending, entries }: { pending: PendingSubmi
             <EntryEditor
               key={draftId}
               id={draftId}
+              categories={categories}
               initial={{ kind: "cad", title: "", cadUrl: "", program: "FTC", season: "", cadPlatform: "Onshape", tags: [] }}
               autoPreview={false}
               submitLabel="Add to library"
@@ -434,6 +462,7 @@ export default function AdminPanel({ pending, entries }: { pending: PendingSubmi
         id="cad-library"
         title="CAD files"
         entries={cadEntries}
+        categories={categories}
         placeholder="Search to find a file to edit or delete…"
         emptyText="No CAD files match."
         busy={busy}
@@ -444,11 +473,14 @@ export default function AdminPanel({ pending, entries }: { pending: PendingSubmi
         id="resources"
         title="Resources"
         entries={resourceEntries}
+        categories={categories}
         placeholder="Search resources…"
         emptyText="No resources match."
         busy={busy}
         send={send}
       />
+
+      <CategoryManager categories={categories} categoryCounts={categoryCounts} busy={busy} send={send} />
     </div>
   );
 }

@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import type { CadEntry } from "@/lib/types";
 import FilterPanel from "./FilterPanel";
 import CadGrid from "./CadGrid";
+import SortMenu, { type SortOption } from "./SortMenu";
 import { useFavorites } from "@/lib/useFavorites";
+import { seasonSortKey } from "@/lib/constants";
 
 function toggleInSet(set: Set<string>, value: string): Set<string> {
   const next = new Set(set);
@@ -35,6 +37,7 @@ export default function CadCatalog({
   const [selectedPlatforms, setSelectedPlatforms] = useState<Set<string>>(new Set());
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sortBy, setSortBy] = useState<SortOption>("default");
   const { favorites } = useFavorites();
 
   const filtered = useMemo(() => {
@@ -52,6 +55,18 @@ export default function CadCatalog({
       return true;
     });
   }, [entries, search, selectedPrograms, selectedSeason, selectedMechanisms, selectedPlatforms, favoritesOnly, favorites]);
+
+  // Array.prototype.sort is stable, so picking no option (or re-picking the
+  // active one, which resets to "default") leaves the filtered order as-is.
+  const sorted = useMemo(() => {
+    if (sortBy === "default") return filtered;
+    const next = [...filtered];
+    if (sortBy === "views") next.sort((a, b) => (viewsById[b.id] ?? 0) - (viewsById[a.id] ?? 0));
+    else if (sortBy === "season-new") next.sort((a, b) => seasonSortKey(b.program, b.season) - seasonSortKey(a.program, a.season));
+    else if (sortBy === "season-old") next.sort((a, b) => seasonSortKey(a.program, a.season) - seasonSortKey(b.program, b.season));
+    else if (sortBy === "az") next.sort((a, b) => a.title.localeCompare(b.title));
+    return next;
+  }, [filtered, sortBy, viewsById]);
 
   const favoritedCount = useMemo(() => entries.filter((e) => favorites.has(e.id)).length, [entries, favorites]);
 
@@ -109,9 +124,12 @@ export default function CadCatalog({
             </span>
           )}
         </button>
-        <p className="font-mono text-sm text-text-muted">
-          {filtered.length} of {entries.length} CAD files
-        </p>
+        <div className="flex items-center gap-3">
+          <p className="font-mono text-sm text-text-muted">
+            {filtered.length} of {entries.length} CAD files
+          </p>
+          <SortMenu value={sortBy} onChange={setSortBy} />
+        </div>
       </div>
 
       <div className="lg:grid lg:grid-cols-[260px_1fr] lg:gap-10">
@@ -126,8 +144,9 @@ export default function CadCatalog({
             <p className="font-mono text-sm text-text-muted">
               {filtered.length} of {entries.length} CAD files
             </p>
+            <SortMenu value={sortBy} onChange={setSortBy} />
           </div>
-          <CadGrid entries={filtered} viewsById={viewsById} />
+          <CadGrid entries={sorted} viewsById={viewsById} />
         </div>
       </div>
 

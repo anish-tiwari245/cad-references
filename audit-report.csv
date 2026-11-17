@@ -1,0 +1,255 @@
+file name,current tags,suggest add,suggest remove,confidence,reason
+Undershooter,Shooter,,,high,Assembly tree evidence matches current tags.
+Polaris,Full Robot; Mecanum; Intake; Turret; Shooter,,Mecanum; Intake; Turret; Shooter,medium,"No part-name evidence for ""Mecanum"", ""Intake"", ""Turret"", ""Shooter"" among document tabs (assembly tree unavailable); verify before removing."
+Crêpe Release,Full Robot; Mecanum; Intake; Turret; Shooter,,Mecanum; Intake; Turret,medium,"No part-name evidence for ""Mecanum"", ""Intake"", ""Turret"" among document tabs (assembly tree unavailable); verify before removing."
+Bitflip V1 Release,Full Robot; Mecanum; Intake; Turret; Shooter,Linear Slides / Extension,Mecanum; Turret,medium,"Found ""Linear Slides / Extension"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Biobuzz pollen Robot | 25070 Talos,Full Robot; Mecanum; Intake; Turret; Shooter; Vector Wheel; Number Plate / Misc,Counter Roller Shooter,Mecanum; Shooter,high,"Found ""Counter Roller Shooter"" evidence in the real assembly tree that isn't tagged."
+Biobuzz robot by Drizzy,Full Robot; Mecanum; Intake; Turret; Shooter,Counter Roller Shooter,,high,"Found ""Counter Roller Shooter"" evidence in the real assembly tree that isn't tagged."
+18365 Biobuzz V1 Robot,Full Robot; Mecanum; Intake; Linear Slides / Extension; Turret; Shooter; Number Plate / Misc,Counter Roller Shooter,,high,"Found ""Counter Roller Shooter"" evidence in the real assembly tree that isn't tagged."
+Meta Decode Public Release,Full Robot; Mecanum; Intake; Turret; Shooter,,Mecanum; Intake; Shooter,medium,"No part-name evidence for ""Mecanum"", ""Intake"", ""Shooter"" among document tabs (assembly tree unavailable); verify before removing."
+ROBOT V2 |TALOS EDUROBOTS #25070|,Full Robot; Intake; Linear Slides / Extension; Turret; Shooter; Number Plate / Misc,,Shooter,medium,"No part-name evidence for ""Shooter"" in the assembly tree; verify before removing (text may just use different words)."
+Gripper biobuzz,Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+18365 CC Chain Reaction Submission,Full Robot; Intake; Linear Slides / Extension; Turret; Shooter; Misc,Mecanum; Tank,,high,"Found ""Mecanum"", ""Tank"" evidence in the real assembly tree that isn't tagged."
+VCC #5,Full Robot; Intake; Turret; Shooter,Tank,,high,"Found ""Tank"" evidence in the real assembly tree that isn't tagged."
+Freight Fight Bot,Full Robot; Intake; Turret; Number Plate / Misc,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Poppy MTI final.step,Full Robot; Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+3dp gobilda drive train,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+3D Printed GoBIDLA Drivetrain - AUTODESK FUSION,Misc,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Stegorocktopus,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Shooter,,,high,Assembly tree evidence matches current tags.
+Off Season Grind Cooking,Linear Slides / Extension; Turret,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Centerstage Robot,Full Robot; Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension; Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Main,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,,,high,Assembly tree evidence matches current tags.
+Overtime,Full Robot; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Retux,Full Robot; Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+States Championship Robot,Full Robot; Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Tux,Full Robot; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+V1 - Ostrich,Full Robot,,,low,Onshape document unreadable (http-403); fell back to title/assembly name text only. Check the thumbnail manually.
+Fishu Nationals Version,Intake; Linear Slides / Extension,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Centerstage Robot Public Copy,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+"FRC 2910, 2023 Top Level Robot",Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+Centerstage Robot - 16481,Full Robot,,,low,Onshape document unreadable (http-403); fell back to title/assembly name text only. Check the thumbnail manually.
+Project Mosaic Runner 400,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Regionals MK1 Drivetrain,Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Retux,Full Robot; Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Sedulous,Full Robot; Claw / Gripper,,,medium,Document element names match current tags (assembly tree unavailable).
+QR-23-A-0000.STEP,Full Robot; Linear Slides / Extension,,Linear Slides / Extension,medium,"No part-name evidence for ""Linear Slides / Extension"" among document tabs (assembly tree unavailable); verify before removing."
+Skystone Swerve (Incomplete),Swerve Drive; Claw / Gripper,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" among document tabs (assembly tree unavailable); verify before removing."
+Slingshot,Full Robot; Intake; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Poppy MTI final.step,Full Robot; Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+adir.stp,Full Robot,,,low,Onshape document unreadable (http-404); fell back to title/assembly name text only. Check the thumbnail manually.
+FTC 23511 - Into the Deep Robot CAD,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Depth Charge v1,Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Worlds2024,Full Robot; Claw / Gripper,,,medium,Document element names match current tags (assembly tree unavailable).
+Velox Cad Challenge - Skystone swerb bot,Full Robot; Swerve Drive; Intake; Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+Depth Charge V2 view,Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Orca,Full Robot; Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Into the Deep 16460,Full Robot; Claw / Gripper; Linear Slides / Extension; Turret; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Leviathan 2024-2025 Robot,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Number Plate / Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Hydra Shadow - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Clip Bot,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Turret; Number Plate / Misc,,,high,Assembly tree evidence matches current tags.
+Gear Wizards CAD ITD,Full Robot; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+VORTEX 18603 V6,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Into the deep robot v4,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+19099 H-tech Into the deep 2024-2025,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Extendo v3,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+4410 V2 Bot - Open Source - INTO THE DEEP,Full Robot; Linear Slides / Extension; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Centerstage Robot,Full Robot; Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension; Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+18270 RoboPlayers - Into the Deep,Full Robot,,,low,Onshape document unreadable (http-403); fell back to title/assembly name text only. Check the thumbnail manually.
+finalfinalfinal - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+newmecha - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+LSCC 2023,Full Robot; Intake; Linear Slides / Extension,,,high,Assembly tree evidence matches current tags.
+Depth Charge v2.3 MTI,Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Peterbot,Full Robot,,,low,Onshape document unreadable (http-404); fell back to title/assembly name text only. Check the thumbnail manually.
+19099 H-tech Centerstage 2023-2024,Full Robot; Intake; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Centerstage 16460 v2,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Turret,Tank,,high,"Found ""Tank"" evidence in the real assembly tree that isn't tagged."
+Gortimus Prime Public,Full Robot; Claw / Gripper; Linear Slides / Extension; Differential / PTO; Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+UFORCE-Final - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Atlas V1.4 FIXED,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Peru's Bonsai Tree,Full Robot; Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+Droid Force CRI V3,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Turret; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Caesar Circuitry ITD OA,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Fishu-MTI - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Cosmobots 2025 PUBLIC - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Centerstagev5,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+"2023 FTC ""Power Play"" CAD",Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+2023-4 Centerstage Avalanche,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Assembly - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Nautilus,Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Vortex MTI,Full Robot; Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+Side project because i am not happy with first one,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Runtime Terror Into the Deep CAD Release,Full Robot; Swerve Drive; Turret; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+7244 - Orca,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+WARTORTLE_public,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+Master-11329,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Number Plate / Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+new bot,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension; Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+NOVA,Full Robot; Claw / Gripper,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Centerstage v3 - Curtain Call,Full Robot; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+RKA PP-ITD Cad - Google Drive,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Sandstorm 2.0 - BLACKOUT,Full Robot; Claw / Gripper; Linear Slides / Extension; Differential / PTO,,,medium,Document element names match current tags (assembly tree unavailable).
+Ri16H 19049 High Five Robotics,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+FTC 23511 - Decode - Robot CAD,Full Robot; Swerve Drive; Intake; Linear Slides / Extension; Turret; Shooter,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+16750 Decode Robot - Copy,Full Robot; Shooter,,,medium,Document element names match current tags (assembly tree unavailable).
+00_FTC_Everybot_25-26,Full Robot; Intake,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+ironsides 2025,Full Robot; Claw / Gripper; Linear Slides / Extension; Shooter,,,medium,Document element names match current tags (assembly tree unavailable).
+teamwork makes the dreamwokr ngl,Full Robot; Intake; Turret; Shooter,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+leagues bot,Full Robot,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+18365 25-26 Decode Robot Cad,Full Robot; Intake; Shooter,Turret; Mecanum,,high,"Found ""Turret"", ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Cuttlefish Robotics #31663 - FTC Decode Robot CAD (Flint Meets),Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+22261 V2,Full Robot; Intake; Turret; Shooter; Vector Wheel,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+RSR Cuttlefish #31663 - League Tournament Robot ('25-26),Full Robot; Intake; Turret; Shooter; Vector Wheel; Number Plate / Misc,Counter Roller Shooter,,medium,"Found ""Counter Roller Shooter"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+leagues bot,Full Robot; Turret,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+FTC DECODE FINAL ROBOT (NATIONALS),Full Robot; Intake; Linear Slides / Extension; Turret; Shooter; Number Plate / Misc,,,high,Assembly tree evidence matches current tags.
+decode v1,Full Robot,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Worlds Rebuild FRFR,Full Robot; Turret,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+KHRONOS V2,Full Robot; Intake; Turret; Shooter; Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Robot V4,Full Robot; Turret,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+""" HEISENBERG"" - WORLDS BOT",Full Robot; Intake; Linear Slides / Extension; Shooter; Number Plate / Misc,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Droid Force DECODE V2,Full Robot; Intake; Turret; Shooter; Number Plate / Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+RSR Cuttlefish #31663 - Full Robot CAD ('25-26),Full Robot; Intake; Turret; Shooter; Vector Wheel; Number Plate / Misc,Counter Roller Shooter,,medium,"Found ""Counter Roller Shooter"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+SIDEWINDER V2,Intake; Linear Slides / Extension; Turret; Shooter,Counter Roller Shooter,,medium,"Found ""Counter Roller Shooter"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Robot,Full Robot; Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+11444 DECODE States Robot - Open Source,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+DUGTRIO_public,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+[PUBLIC] V3 Robot - 4410 ARC Lightning - DECODE,Full Robot; Intake; Turret; Shooter; Vector Wheel,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Hails torm,Full Robot; Intake; Turret; Shooter; Number Plate / Misc,Counter Roller Shooter; Mecanum,,high,"Found ""Counter Roller Shooter"", ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+FTC 12682 Decode State & League Champs PUBLIC RELEASE,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+FTC 12682 Decode World Champs PUBLIC RELEASE,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+2025-2026,Full Robot; Intake; Turret,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Zenith [Worlds] - Public,Full Robot; Intake; Linear Slides / Extension; Turret; Shooter; Differential / PTO; Vector Wheel,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Theseus CAD - Google Drive,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+rosette her? I hardly Know Her! - Copy,Full Robot; Intake; Shooter; Number Plate / Misc,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Fixed Worlds CAD - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+ORACLE 18603 V3,Full Robot; Intake; Turret; Shooter; Vector Wheel,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+SIDEWINDER V2,Intake; Linear Slides / Extension; Turret; Shooter; Differential / PTO; Vector Wheel,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+30030 Decode CAD Release (ROHAN☆*: .｡. o(≧▽≦)o .｡.:*☆),Full Robot,,,low,Onshape document unreadable (http-403); fell back to title/assembly name text only. Check the thumbnail manually.
+Worlds (Orion),Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+pinion gear pivot swerve - Public,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+MTI,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+INDEXER - AUTODESK FUSION,Shooter,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Untitled document,Turret,,,medium,Document element names match current tags (assembly tree unavailable).
+shooter share,Turret; Shooter,,,high,Assembly tree evidence matches current tags.
+18365 26-27 BM Drivetrain,Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Red Ring of Death: 2024-2025 Season,Full Robot; Swerve Drive; Intake; Claw / Gripper; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Multi-use Chassis,Swerve Drive,,,medium,Document element names match current tags (assembly tree unavailable).
+parallel Plate Chassis,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Off Season Grind Cooking,Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+12x12 ITD Bot v5 - AUTODESK FUSION,Full Robot,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Mecanum,Mecanum,,Mecanum,medium,"No part-name evidence for ""Mecanum"" among document tabs (assembly tree unavailable); verify before removing."
+FTC Octocanum DT,Mecanum,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Offseason Robot?,Full Robot; Mecanum; Linear Slides / Extension,,,high,Assembly tree evidence matches current tags.
+OPEN-TRAIN ASSEM EX.,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Custom Mecanum,Mecanum; Turret,,Mecanum,medium,"No part-name evidence for ""Mecanum"" in the assembly tree; verify before removing (text may just use different words)."
+OpenSource drivetrain,Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Configurable Drivetrain,Swerve Drive,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+21211 Differential Swervecanum,Swerve Drive; Differential / PTO,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" among document tabs (assembly tree unavailable); verify before removing."
+22489 GNCE Diamond - Bare Motor Drivetrain + Clutch Power Takeoff,Linear Slides / Extension; Differential / PTO,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Clutch PTO Drive Train 23521,Differential / PTO,,Differential / PTO,medium,"No part-name evidence for ""Differential / PTO"" among document tabs (assembly tree unavailable); verify before removing."
+Master - Vertical Chassis,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+what the sigma drive(s),Misc,Swerve Drive,,medium,"Found ""Swerve Drive"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Sohm's Parallel plate with PTO,Differential / PTO,,Differential / PTO,medium,"No part-name evidence for ""Differential / PTO"" among document tabs (assembly tree unavailable); verify before removing."
+Project Velox,Misc,,,high,Assembly tree evidence matches current tags.
+23511 Swerve 2025,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+swerve,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" among document tabs (assembly tree unavailable); verify before removing."
+GSCC,Intake,Tank,,medium,"Found ""Tank"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Final Swerb :O,Swerve Drive,,,medium,Document element names match current tags (assembly tree unavailable).
+FTC Swerve V19 [Space Optimized],Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" among document tabs (assembly tree unavailable); verify before removing."
+Public Robocorn Swerve 2023,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+Swerve Drive,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+Magnum Coax,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+#swervin,Swerve Drive,,,medium,Document element names match current tags (assembly tree unavailable).
+#swervin,Swerve Drive,,,medium,Document element names match current tags (assembly tree unavailable).
+skytoneswerb,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+Project Velox,Misc,Tank,,high,"Found ""Tank"" evidence in the real assembly tree that isn't tagged."
+Trident_Swerve Pod - AUTODESK FUSION,Swerve Drive,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+swerve,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" among document tabs (assembly tree unavailable); verify before removing."
+Swerve Drive,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+Suspension Swerve Runtime Terror CAD Release,Swerve Drive; Intake; Linear Slides / Extension,Tank,,medium,"Found ""Tank"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+Omni Swerve,Swerve Drive,,Swerve Drive,medium,"No part-name evidence for ""Swerve Drive"" in the assembly tree; verify before removing (text may just use different words)."
+Alpha Lab 28333 Differential Swerve,Swerve Drive; Differential / PTO,,Swerve Drive; Differential / PTO,medium,"No part-name evidence for ""Swerve Drive"", ""Differential / PTO"" among document tabs (assembly tree unavailable); verify before removing."
+Moegleria Fowleri,Swerve Drive,,,medium,Document element names match current tags (assembly tree unavailable).
+Intake,Intake,,,high,Assembly tree evidence matches current tags.
+ITD Intake,Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+14259 Final Intake - Into the Deep,Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+Active Intake Sample,Intake,Counter Roller Shooter,,high,"Found ""Counter Roller Shooter"" evidence in the real assembly tree that isn't tagged."
+Intake,Intake; Linear Slides / Extension,,,medium,Document element names match current tags (assembly tree unavailable).
+Project Mosaic Runner 400,Intake,,,high,Assembly tree evidence matches current tags.
+Flappy bird,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+Final Roller Intake (Public),Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+Claw,Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+Sample Claw,Claw / Gripper,,,medium,Document element names match current tags (assembly tree unavailable).
+clawclawclawcalwpy,Claw / Gripper,,,medium,Document element names match current tags (assembly tree unavailable).
+Claw,Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+PP-IN-B,Intake; Claw / Gripper,,,medium,Document element names match current tags (assembly tree unavailable).
+IntakeV2 - AUTODESK FUSION,Intake,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+DonutClaw [Open Source],Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+FTC 5390 Into The Deep: TeenyClaw,Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+4410 opGripper,Claw / Gripper,,Claw / Gripper,medium,"No part-name evidence for ""Claw / Gripper"" in the assembly tree; verify before removing (text may just use different words)."
+sane claw open source adaptation (go bilda mount) - AUTODESK FUSION,Claw / Gripper,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Solvers Claw Into the Deep,Claw / Gripper,,,high,Assembly tree evidence matches current tags.
+Deposit,Misc,Claw / Gripper,,high,"Found ""Claw / Gripper"" evidence in the real assembly tree that isn't tagged."
+Four Bar Selective Drop Claw,Claw / Gripper,,,medium,Document element names match current tags (assembly tree unavailable).
+Linear Odometry,Other,,,high,Assembly tree evidence matches current tags.
+Boxtube v3 - AUTODESK FUSION,Misc,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Slides,Linear Slides / Extension,,,high,Assembly tree evidence matches current tags.
+LIVE VS DEAD VS ZOMBIE,Other,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+Mecanum with Pulley,Mecanum,,,high,Assembly tree evidence matches current tags.
+OpenSource dead axle,Other,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+30030 Simplified Grip Forces (configurable),Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+CFDrone|Tomahawk|17315,Other,,,high,Assembly tree evidence matches current tags.
+Drone Launching Mechanism v5,Other,,,medium,Document element names match current tags (assembly tree unavailable).
+Spur Differential V4 (Public),Differential / PTO,,Differential / PTO,medium,"No part-name evidence for ""Differential / PTO"" in the assembly tree; verify before removing (text may just use different words)."
+diffies!,Differential / PTO,,,medium,Document element names match current tags (assembly tree unavailable).
+Terrabats Camera Mount,Other,,,medium,Document element names match current tags (assembly tree unavailable).
+PTO (Public).step,Differential / PTO,,,medium,Document element names match current tags (assembly tree unavailable).
+QR-20-A-0200.STEP,Misc,,,high,Assembly tree evidence matches current tags.
+OP Team Plates,Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Magnetic Number Plate,Number Plate / Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Robot Sign Mounts + Example Signs - Google Drive,Number Plate / Misc,,,medium,Non-Onshape link (no part-name API access); based on title and assembly name text only.
+Game Manual 0 Common Mechanisms,Tank,,,high,Assembly tree evidence matches current tags.
+fun 3dp pp dt,Misc,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+gb parallel plate chassis,Misc,Mecanum,,high,"Found ""Mecanum"" evidence in the real assembly tree that isn't tagged."
+ftc ultra-hypercompact drivetrain,Misc,,,high,Assembly tree evidence matches current tags.
+Baby Robot,Full Robot,,,high,Assembly tree evidence matches current tags.
+FF-DT-7LMEC,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Lmec v2 - Copy,Mecanum,,,low,Onshape document unreadable (http-403); fell back to title/assembly name text only. Check the thumbnail manually.
+Lmec v3 moment,Mecanum,,Mecanum,medium,"No part-name evidence for ""Mecanum"" among document tabs (assembly tree unavailable); verify before removing."
+DeSoto Technix LMEC - open source,Mecanum,,,high,Assembly tree evidence matches current tags.
+Vector Wheel 2025,Vector Wheel,,,medium,Document element names match current tags (assembly tree unavailable).
+Configurable Vector Wheel,Vector Wheel,,,medium,Document element names match current tags (assembly tree unavailable).
+Config Vector Wheel,Vector Wheel,,,medium,Document element names match current tags (assembly tree unavailable).
+OP Vector Wheel,Vector Wheel,,Vector Wheel,medium,"No part-name evidence for ""Vector Wheel"" among document tabs (assembly tree unavailable); verify before removing."
+DeSoto Technix Intake Wheel Molds - open source,Intake,,Intake,medium,"No part-name evidence for ""Intake"" among document tabs (assembly tree unavailable); verify before removing."
+0000 Robot,Full Robot,,,medium,Document element names match current tags (assembly tree unavailable).
+DeSoto Technix Driver Station V2 open source,Misc,,,high,Assembly tree evidence matches current tags.
+DeSoto Technix mini field Decode - open source,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+DeSoto Technix CAD Library - open source,Misc,,,high,Assembly tree evidence matches current tags.
+Runtime Terror DECODE CAD Release,Full Robot; Intake; Linear Slides / Extension; Turret; Shooter,Mecanum,,medium,"Found ""Mecanum"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."
+FTC 9686 Configurable PTO Drivetrain,Differential / PTO,,Differential / PTO,medium,"No part-name evidence for ""Differential / PTO"" among document tabs (assembly tree unavailable); verify before removing."
+Configurable Parts,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Configurable Standoff W/ Screws,Misc,,,high,Assembly tree evidence matches current tags.
+Configurable Parts,Misc,,,high,Assembly tree evidence matches current tags.
+Simplified Parts for FTC,Misc,,,high,Assembly tree evidence matches current tags.
+Config Bevel Gears,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Opsign V2,Number Plate / Misc,,Number Plate / Misc,medium,"No part-name evidence for ""Number Plate / Misc"" among document tabs (assembly tree unavailable); verify before removing."
+PulleyGen with Mods (we didn't make the original),Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Belt Gen V2,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+OpenFlap,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+opTake,Intake,,Intake,medium,"No part-name evidence for ""Intake"" among document tabs (assembly tree unavailable); verify before removing."
+OpWheel,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+3D Printable Belt Gen,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+OpSpool v2 (FTC 23511),Linear Slides / Extension,,Linear Slides / Extension,medium,"No part-name evidence for ""Linear Slides / Extension"" among document tabs (assembly tree unavailable); verify before removing."
+opInsert,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+OpenSource belted slides,Linear Slides / Extension,,Linear Slides / Extension,medium,"No part-name evidence for ""Linear Slides / Extension"" in the assembly tree; verify before removing (text may just use different words)."
+opInsert,Misc,,,high,Assembly tree evidence matches current tags.
+30030 Configurable Slides,Linear Slides / Extension,,Linear Slides / Extension,medium,"No part-name evidence for ""Linear Slides / Extension"" in the assembly tree; verify before removing (text may just use different words)."
+Configurable Pivoting Boxtube,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Ball Bearings,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Low Profile Encoder cap,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Better Motor Encoder Cap,Misc,,,high,Assembly tree evidence matches current tags.
+reinforced 1:1 adaptor,Misc,,,low,Onshape document unreadable (http-403); fell back to title/assembly name text only. Check the thumbnail manually.
+OP Clip,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+Partial Spur Gear,Misc,,,high,Assembly tree evidence matches current tags.
+Simba's OPMOLD,Intake,,,medium,Document element names match current tags (assembly tree unavailable).
+GearLabFS-Public,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+FTCdesign Featurescripts,Misc,,,medium,Document element names match current tags (assembly tree unavailable).
+14468 [undefined] FTC parts library,Misc,Linear Slides / Extension,,medium,"Found ""Linear Slides / Extension"" evidence in the document's part/tab names (assembly tree unavailable) that isn't tagged."

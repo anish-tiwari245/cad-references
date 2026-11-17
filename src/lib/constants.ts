@@ -31,7 +31,21 @@ const SEASON_YEARS: Record<string, string> = Object.fromEntries(
   FTC_SEASONS.map((s) => [s.name, s.years])
 );
 
+const SEASON_YEAR_START: Record<string, number> = Object.fromEntries(
+  FTC_SEASONS.map((s) => [s.name, Number(s.years.split("-")[0])])
+);
+
 export const UNSPECIFIED_SEASON = "Unspecified / Offseason";
+
+// A comparable number for "newest/oldest season" sorting across both FTC
+// (named seasons) and FRC (plain build years). Unspecified/unknown sorts as
+// oldest, since there's no real year to rank it by.
+export function seasonSortKey(program: string, season: string): number {
+  if (season === UNSPECIFIED_SEASON) return -1;
+  if (program === "FTC") return SEASON_YEAR_START[season] ?? -1;
+  const year = Number(season);
+  return Number.isFinite(year) ? year : -1;
+}
 
 // Display label for a season value: appends its year range, e.g.
 // "Decode" -> "Decode 2025-2026". Falls back to the raw value when there's
@@ -52,6 +66,7 @@ export const MECHANISM_TAGS: string[] = [
   "Turret",
   "Shooter",
   "Undershooter",
+  "Counter Roller Shooter",
   "Differential / PTO",
   "Vector Wheel",
   "Number Plate / Misc",

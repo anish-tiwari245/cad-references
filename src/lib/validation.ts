@@ -1,4 +1,4 @@
-import { CAD_PLATFORMS, MECHANISM_TAGS, SEASON_ORDER, UNSPECIFIED_SEASON } from "./constants";
+import { CAD_PLATFORMS, SEASON_ORDER, UNSPECIFIED_SEASON } from "./constants";
 import type { CadPlatform, Program } from "./types";
 
 export function cleanHttpUrl(value: unknown, maxLength = 500): string | null {
@@ -39,9 +39,11 @@ export function cleanSeason(program: Program, value: unknown, allowUnspecified =
   return /^\d{4}$/.test(season) && year >= 1992 && year <= maxYear ? season : null;
 }
 
-export function cleanTags(value: unknown): string[] | null {
-  if (!Array.isArray(value) || value.length === 0 || value.length > MECHANISM_TAGS.length * 2) return null;
-  if (!value.every((t) => typeof t === "string" && MECHANISM_TAGS.includes(t))) return null;
+// validCategories is the live, admin-managed category list (src/lib/store.ts
+// getCategories()); callers fetch it once and pass it in so this stays sync.
+export function cleanTags(value: unknown, validCategories: string[]): string[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > validCategories.length * 2) return null;
+  if (!value.every((t) => typeof t === "string" && validCategories.includes(t))) return null;
   return [...new Set<string>(value)];
 }
 

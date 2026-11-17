@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import ChipGroup from "../ChipGroup";
 import { BTN_OUTLINE, BTN_SOLID, INPUT, LABEL } from "./adminStyles";
-import { CAD_PLATFORMS, MECHANISM_TAGS, SEASON_ORDER, UNSPECIFIED_SEASON, formatSeasonLabel, getFrcSeasonYears } from "@/lib/constants";
+import { CAD_PLATFORMS, SEASON_ORDER, UNSPECIFIED_SEASON, formatSeasonLabel, getFrcSeasonYears } from "@/lib/constants";
 
 export interface EntryValues {
   kind: "cad" | "resource";
@@ -97,6 +97,7 @@ function PreviewNote({ preview }: { preview: Preview }) {
 // thumbnail and detects mechanisms from the real assembly tree.
 export default function EntryEditor({
   id,
+  categories,
   initial,
   autoPreview,
   submitLabel,
@@ -105,6 +106,7 @@ export default function EntryEditor({
   onCancel,
 }: {
   id: string;
+  categories: string[];
   initial: {
     title: string;
     cadUrl: string;
@@ -137,7 +139,7 @@ export default function EntryEditor({
   const lastPreviewedUrl = useRef(initial.cadUrl.trim());
   const started = useRef(false);
 
-  const tagList = MECHANISM_TAGS.filter((t) => tags.has(t));
+  const tagList = categories.filter((t) => tags.has(t));
   const effectivePrimary = tags.has(primary) ? primary : (tagList[0] ?? "");
   const fid = (name: string) => `${name}-${id}`;
 
@@ -293,7 +295,7 @@ export default function EntryEditor({
 
       {kind === "cad" && (
         <>
-          <ChipGroup label="Tags" options={MECHANISM_TAGS} selected={tags} onToggle={(v) => setTags((prev) => toggle(prev, v))} />
+          <ChipGroup label="Tags" options={categories} selected={tags} onToggle={(v) => setTags((prev) => toggle(prev, v))} />
           <PreviewNote preview={preview} />
         </>
       )}

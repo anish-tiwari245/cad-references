@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import LibraryTabs from "@/components/LibraryTabs";
-import { getEntries, getViewCounts } from "@/lib/store";
-import { getSeasonOptions, getMechanismOptions, getPlatformOptions, getProgramOptions } from "@/lib/data";
-import { MECHANISM_TAGS, CAD_PLATFORMS, PROGRAMS } from "@/lib/constants";
+import { getEntries, getViewCounts, getCategories } from "@/lib/store";
+import { getSeasonOptions, getPlatformOptions, getProgramOptions } from "@/lib/data";
+import { CAD_PLATFORMS, PROGRAMS } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -23,9 +23,12 @@ export default async function Home() {
   // tab and don't have mechanism tags, so filter options only look at CAD files.
   const cadEntries = entries.filter((e) => e.kind !== "resource");
   const resourceEntries = entries.filter((e) => e.kind === "resource");
-  const viewsById = await getViewCounts(cadEntries.map((e) => e.id));
+  const [viewsById, categories] = await Promise.all([getViewCounts(cadEntries.map((e) => e.id)), getCategories()]);
   const seasonOptions = getSeasonOptions(cadEntries);
-  const mechanismOptions = getMechanismOptions(cadEntries, MECHANISM_TAGS);
+  // The category filter always shows the full admin-managed list, in admin
+  // order, even for a category with 0 files right now (picking it just
+  // shows 0 results, same as any other filter combination with no matches).
+  const mechanismOptions = categories;
   const platformOptions = getPlatformOptions(cadEntries, CAD_PLATFORMS);
   const programOptions = getProgramOptions(cadEntries, PROGRAMS);
 

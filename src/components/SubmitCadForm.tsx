@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import ChipGroup from "./ChipGroup";
-import { SEASON_ORDER, UNSPECIFIED_SEASON, formatSeasonLabel, getFrcSeasonYears, MECHANISM_TAGS, CAD_PLATFORMS } from "@/lib/constants";
+import { SEASON_ORDER, UNSPECIFIED_SEASON, formatSeasonLabel, getFrcSeasonYears, CAD_PLATFORMS } from "@/lib/constants";
 
 // Resources (websites, doc galleries, ...) don't have a season or a CAD
 // platform, so the form skips those fields and sends these fixed values.
@@ -46,6 +46,22 @@ export default function SubmitCadForm({ onClose }: { onClose: () => void }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [categoryOptions, setCategoryOptions] = useState<string[]>([]);
+
+  // The category list is admin-managed (Redis), so it's fetched live rather
+  // than baked into the client bundle.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/categories")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && Array.isArray(data.categories)) setCategoryOptions(data.categories);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const seasonOptions = program === "FRC" ? FRC_SEASON_OPTIONS : FTC_SEASON_OPTIONS;
 
@@ -384,7 +400,7 @@ export default function SubmitCadForm({ onClose }: { onClose: () => void }) {
           <div>
             <ChipGroup
               label="Category tags *"
-              options={MECHANISM_TAGS}
+              options={categoryOptions}
               selected={tags}
               onToggle={(v) => {
                 setTags((prev) => toggleInSet(prev, v));

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import CadGrid from "@/components/CadGrid";
 import { getEntries, getViewCounts } from "@/lib/store";
-import { mechanismTagFromSlug, MECHANISM_SLUGS } from "@/lib/categories";
+import { mechanismTagFromSlug, getMechanismSlugs, resolveCategoryRedirect } from "@/lib/categories";
 import { buildMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 async function matchesFor(tag: string) {
   const entries = await getEntries();
+  const mechanismSlugs = await getMechanismSlugs();
   const matches = entries.filter((e) => e.kind !== "resource" && e.tags.includes(tag));
-  const otherTags = MECHANISM_SLUGS.filter(
+  const otherTags = mechanismSlugs.filter(
     ({ value }) => value !== tag && entries.some((e) => e.kind !== "resource" && e.tags.includes(value))
   );
   return { matches, otherTags };
@@ -20,7 +21,7 @@ async function matchesFor(tag: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const tag = mechanismTagFromSlug(slug);
+  const tag = await mechanismTagFromSlug(slug);
   if (!tag) return {};
 
   const { matches } = await matchesFor(tag);
@@ -31,8 +32,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const tag = mechanismTagFromSlug(slug);
-  if (!tag) notFound();
+  const tag = await mechanismTagFromSlug(slug);
+  if (!tag) {
+    // Category pages are entirely dynamic (admin-managed list), so a renamed
+    // category's old slug can't be a static next.config redirect - it's
+    // looked up here instead, live.
+    const newSlug = await resolveCategoryRedirect(slug);
+    if (newSlug) permanentRedirect(`/category/${newSlug}`);
+    notFound();
+  }
 
   const { matches, otherTags } = await matchesFor(tag);
   const viewsById = await getViewCounts(matches.map((e) => e.id));

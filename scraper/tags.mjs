@@ -14,6 +14,7 @@ export const MECHANISM_VOCAB = [
   { tag: "Turret", re: /turret|\bturr\b/i },
   { tag: "Shooter", re: /shooter|flywheel|\bshoot|indexer/i },
   { tag: "Undershooter", re: /undershoot/i },
+  { tag: "Counter Roller Shooter", re: /counter.?roller/i },
   { tag: "Number Plate / Misc", re: /number\s*plates?|team\s*plates?|sign\s*mounts?/i },
   // Mecanum and tank are mechanically different drivetrains, so they're
   // separate tags. Most pins just say "drivetrain"/"chassis" without saying
@@ -35,6 +36,7 @@ export const ALL_TAGS = [
   "Turret",
   "Shooter",
   "Undershooter",
+  "Counter Roller Shooter",
   "Differential / PTO",
   "Vector Wheel",
   "Number Plate / Misc",

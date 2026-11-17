@@ -1,7 +1,6 @@
 // Turns admin-supplied fields into a validated library entry. Shared by
 // "approve a submission" and "add a file directly" so they can't drift apart.
-import { MECHANISM_TAGS } from "./constants";
-import { getEntries, getThumbnail } from "./store";
+import { getCategories, getEntries, getThumbnail } from "./store";
 import {
   cleanHttpUrl,
   cleanOptionalText,
@@ -38,12 +37,13 @@ export async function buildEntry(
   if (!title) return fail("Title is required (120 characters max).");
   const assemblyName = cleanOptionalText(body.assemblyName, 120) ?? title;
 
+  const categories = await getCategories();
   const url = cleanHttpUrl(body.cadUrl ?? fallbackUrl);
   const program = cleanProgram(body.program);
   const season = program ? cleanSeason(program, body.season, true) : null;
   // Resources (websites, doc galleries, spreadsheet indexes, ...) aren't a
   // mechanism, so they carry no tags and no "Full Robot"-style badge.
-  const tagsInput = kind === "resource" ? [] : cleanTags(body.tags);
+  const tagsInput = kind === "resource" ? [] : cleanTags(body.tags, categories);
   const cadPlatform = cleanPlatform(body.cadPlatform);
 
   if (!url) return fail("CAD link is not a valid http(s) URL.");
@@ -69,7 +69,7 @@ export async function buildEntry(
 
   const primaryCategory =
     kind === "resource" ? "" : (typeof body.primaryCategory === "string" ? body.primaryCategory : tagsInput![0]);
-  if (kind === "cad" && !MECHANISM_TAGS.includes(primaryCategory)) return fail("Primary category is not valid.");
+  if (kind === "cad" && !categories.includes(primaryCategory)) return fail("Primary category is not valid.");
 
   const existing = await getEntries();
   const wanted = normalizeUrl(url);
@@ -89,7 +89,7 @@ export async function buildEntry(
       program,
       season,
       primaryCategory,
-      tags: kind === "resource" ? [] : MECHANISM_TAGS.filter((t) => t === primaryCategory || tagsInput!.includes(t)),
+      tags: kind === "resource" ? [] : categories.filter((t) => t === primaryCategory || tagsInput!.includes(t)),
       cadPlatform,
       needsReview: false,
       reviewReason: null,

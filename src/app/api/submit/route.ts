@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { addPending, hitRateLimit } from "@/lib/store";
+import { addPending, getCategories, hitRateLimit } from "@/lib/store";
 import { clientIp } from "@/lib/adminAuth";
 import {
   cleanHttpUrl,
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   // Resources always send "Unspecified / Offseason" since the field isn't shown to them.
   const season = program ? cleanSeason(program, body.season, kind === "resource") : null;
   // Resources (websites, doc galleries, ...) aren't a mechanism, so no tags are required.
-  const tags = kind === "resource" ? [] : cleanTags(body.tags);
+  const tags = kind === "resource" ? [] : cleanTags(body.tags, await getCategories());
   const cadPlatform = cleanPlatform(body.cadPlatform);
   const teamName = cleanOptionalText(body.teamName, 100);
   const contactEmail = cleanOptionalEmail(body.contactEmail);
