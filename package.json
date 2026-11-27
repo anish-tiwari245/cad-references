@@ -4,17 +4,22 @@
   "description": "Community reference library of FTC/FRC CAD files.",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
+    "dev": "next dev",
     "start": "next start",
     "lint": "next lint",
     "scrape": "node scraper/scrape.mjs",
     "tag": "node scraper/tag-mechanisms.mjs",
     "build-data": "node scraper/build-dataset.mjs",
     "migrate": "node scraper/migrate-to-redis.mjs",
-    "whiten": "node scraper/whiten-thumbnails.mjs"
+    "whiten": "node scraper/whiten-thumbnails.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.6.2",
     "@types/react": "^19.3.0",
@@ -23,12 +28,13 @@
     "playwright": "^1.63.0",
     "postcss": "^8.5.28",
     "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wrangler": "^4.169.0"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.6",
     "@upstash/redis": "^1.39.0",
-    "next": "^16.3.6",
+    "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   }

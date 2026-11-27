@@ -1,0 +1,16 @@
+# Local secrets for `wrangler dev` / `opennextjs-cloudflare preview` (the
+# Cloudflare Workers runtime equivalent of .env.local, which Next's own dev
+# server reads instead). Copy this to .dev.vars and fill in real values -
+# .dev.vars is gitignored, this example file is not.
+#
+# These are the same values already in .env.local for the Netlify deploy;
+# they also need to be added in the Cloudflare dashboard (Workers & Pages ->
+# cad-references -> Settings -> Variables) for the real deployment.
+
+KV_REST_API_URL=
+KV_REST_API_TOKEN=
+ADMIN_PASSWORD=
+ADMIN_SESSION_SECRET=
+ONSHAPE_ACCESS_KEY=
+ONSHAPE_SECRET_KEY=
+NEXT_PUBLIC_FORMSPREE_ENDPOINT=
