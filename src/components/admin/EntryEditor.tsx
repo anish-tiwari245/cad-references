@@ -136,6 +136,8 @@ export default function EntryEditor({
   const [thumbnail, setThumbnail] = useState(initial.thumbnail ?? "");
   const [cadUrl, setCadUrl] = useState(initial.cadUrl);
   const [preview, setPreview] = useState<Preview>({ status: "idle" });
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const lastPreviewedUrl = useRef(initial.cadUrl.trim());
   const started = useRef(false);
 
@@ -177,6 +179,27 @@ export default function EntryEditor({
       });
     } catch {
       setPreview({ status: "error", message: "Could not reach the server." });
+    }
+  }
+
+  async function uploadThumbnail(file: File) {
+    setUploading(true);
+    setUploadError(null);
+    try {
+      const body = new FormData();
+      body.append("id", id);
+      body.append("file", file);
+      const res = await fetch("/api/admin/upload-thumbnail", { method: "POST", body });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setUploadError(data.error ?? "Upload failed.");
+        return;
+      }
+      setThumbnail(data.thumbnail);
+    } catch {
+      setUploadError("Could not reach the server.");
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -309,11 +332,28 @@ export default function EntryEditor({
           // eslint-disable-next-line @next/next/no-img-element
           <img src={thumbnail} alt="Thumbnail preview" className="mt-2 h-24 rounded-sm border border-border bg-white object-contain" />
         )}
-        {kind === "cad" && (
-          <button type="button" disabled={preview.status === "loading" || !cadUrl.trim()} onClick={() => void runPreview(true)} className={`${BTN_OUTLINE} mt-2 block`}>
-            Fetch from Onshape again
-          </button>
-        )}
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <label className={`${BTN_OUTLINE} cursor-pointer ${uploading ? "pointer-events-none opacity-60" : ""}`}>
+            {uploading ? "Uploading…" : "Upload a picture"}
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+              className="sr-only"
+              disabled={uploading}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) void uploadThumbnail(file);
+              }}
+            />
+          </label>
+          {kind === "cad" && (
+            <button type="button" disabled={preview.status === "loading" || !cadUrl.trim()} onClick={() => void runPreview(true)} className={BTN_OUTLINE}>
+              Fetch from Onshape again
+            </button>
+          )}
+        </div>
+        {uploadError && <p className="mt-1 text-xs text-red-500">{uploadError}</p>}
       </div>
 
       <div className="flex justify-end gap-2">
