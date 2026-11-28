@@ -59,6 +59,13 @@ export function cleanOptionalText(value: unknown, maxLength: number): string | n
   return trimmed || null;
 }
 
+// FTC/FRC team number: optional, a positive whole number up to 5 digits.
+export function cleanTeamNumber(value: unknown): number | null | undefined {
+  if (value === undefined || value === null || value === "") return null;
+  const n = typeof value === "number" ? value : typeof value === "string" ? Number(value.trim()) : NaN;
+  return Number.isInteger(n) && n > 0 && n <= 99999 ? n : undefined;
+}
+
 export function cleanOptionalEmail(value: unknown): string | null | undefined {
   const text = cleanOptionalText(value, 200);
   if (text === undefined || text === null) return text;

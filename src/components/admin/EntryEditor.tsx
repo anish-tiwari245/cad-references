@@ -16,6 +16,7 @@ export interface EntryValues {
   primaryCategory: string;
   thumbnail: string;
   cadUrl: string;
+  teamNumber: number | null;
 }
 
 type Preview =
@@ -118,6 +119,7 @@ export default function EntryEditor({
     assemblyName?: string;
     thumbnail?: string;
     primaryCategory?: string;
+    teamNumber?: number | null;
   };
   autoPreview: boolean;
   submitLabel: string;
@@ -135,6 +137,7 @@ export default function EntryEditor({
   const [primary, setPrimary] = useState(initial.primaryCategory ?? (initial.tags.includes("Full Robot") ? "Full Robot" : (initial.tags[0] ?? "")));
   const [thumbnail, setThumbnail] = useState(initial.thumbnail ?? "");
   const [cadUrl, setCadUrl] = useState(initial.cadUrl);
+  const [teamNumber, setTeamNumber] = useState(initial.teamNumber != null ? String(initial.teamNumber) : "");
   const [preview, setPreview] = useState<Preview>({ status: "idle" });
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -314,6 +317,22 @@ export default function EntryEditor({
             </select>
           </div>
         )}
+        {kind === "cad" && (
+          <div>
+            <label className={LABEL} htmlFor={fid("teamNumber")}>
+              Team number (optional)
+            </label>
+            <input
+              id={fid("teamNumber")}
+              inputMode="numeric"
+              pattern="[0-9]*"
+              value={teamNumber}
+              onChange={(e) => setTeamNumber(e.target.value.replace(/[^0-9]/g, ""))}
+              className={INPUT}
+              placeholder="e.g. 31071"
+            />
+          </div>
+        )}
       </div>
 
       {kind === "cad" && (
@@ -375,6 +394,7 @@ export default function EntryEditor({
               primaryCategory: kind === "resource" ? "" : effectivePrimary,
               thumbnail,
               cadUrl,
+              teamNumber: teamNumber.trim() ? Number(teamNumber.trim()) : null,
             })
           }
           className={BTN_SOLID}

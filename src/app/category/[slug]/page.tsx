@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import CadGrid from "@/components/CadGrid";
-import { getEntries, getViewCounts } from "@/lib/store";
+import { getEntries, getViewCounts, getOprForTeams } from "@/lib/store";
 import { mechanismTagFromSlug, getMechanismSlugs, resolveCategoryRedirect } from "@/lib/categories";
 import { buildMetadata } from "@/lib/seo";
 
@@ -44,6 +44,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
   const { matches, otherTags } = await matchesFor(tag);
   const viewsById = await getViewCounts(matches.map((e) => e.id));
+  const teamNumbers = [...new Set(matches.filter((e) => e.teamNumber != null).map((e) => e.teamNumber as number))];
+  const oprByTeam = await getOprForTeams(teamNumbers);
+  const oprById: Record<string, number | null> = {};
+  for (const e of matches) oprById[e.id] = e.teamNumber != null ? (oprByTeam[e.teamNumber]?.opr ?? null) : null;
 
   return (
     <main>
@@ -59,7 +63,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           {matches.length} CAD file{matches.length === 1 ? "" : "s"}
         </p>
         <div className="mt-4">
-          <CadGrid entries={matches} viewsById={viewsById} />
+          <CadGrid entries={matches} viewsById={viewsById} oprById={oprById} />
         </div>
 
         <div className="mt-10 border-t border-border pt-6 text-sm text-text-muted">

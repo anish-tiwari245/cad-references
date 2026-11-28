@@ -218,6 +218,7 @@ function LibraryRow({ entry, categories, busy, send }: { entry: CadEntry; catego
               tags: entry.tags,
               primaryCategory: entry.primaryCategory,
               thumbnail: entry.thumbnail ?? "",
+              teamNumber: entry.teamNumber,
             }}
             autoPreview={false}
             submitLabel="Save changes"
@@ -293,11 +294,13 @@ export default function AdminPanel({
   entries,
   categories,
   categoryCounts,
+  oprRefreshedAt,
 }: {
   pending: PendingSubmission[];
   entries: CadEntry[];
   categories: string[];
   categoryCounts: Record<string, number>;
+  oprRefreshedAt: string | null;
 }) {
   const router = useRouter();
   const [notice, setNotice] = useState<Notice>(null);
@@ -353,6 +356,31 @@ export default function AdminPanel({
     router.refresh();
   }
 
+  async function refreshOpr() {
+    setBusy(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/admin/refresh-opr", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setNotice({ kind: "error", text: data.error ?? "Could not refresh OPR data." });
+        return;
+      }
+      setNotice({
+        kind: "ok",
+        text:
+          data.teams === 0
+            ? "No entries have a team number yet - nothing to refresh."
+            : `Refreshed OPR for ${data.teams} team${data.teams === 1 ? "" : "s"} (${data.withOpr} had a current or recent OPR).`,
+      });
+      router.refresh();
+    } catch {
+      setNotice({ kind: "error", text: "Could not reach the server." });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
@@ -361,6 +389,18 @@ export default function AdminPanel({
           <a href="/" className={BTN_OUTLINE}>
             View site
           </a>
+          <span className="text-xs text-text-muted">
+            {oprRefreshedAt ? (
+              <>
+                OPR last refreshed <span suppressHydrationWarning>{new Date(oprRefreshedAt).toLocaleString()}</span>
+              </>
+            ) : (
+              "OPR never refreshed"
+            )}
+          </span>
+          <button type="button" disabled={busy} onClick={() => void refreshOpr()} className={BTN_OUTLINE}>
+            Refresh OPR data
+          </button>
           <button type="button" onClick={() => void signOut()} className={BTN_OUTLINE}>
             Sign out
           </button>

@@ -171,6 +171,62 @@ export async function incrementViewCount(id: string): Promise<number> {
   return requireRedis().hincrby(VIEWS_KEY, id, 1);
 }
 
+// Cached FTCScout OPR per team number. Kept indefinitely - the last known
+// value stays until the next refresh overwrites it, rather than expiring and
+// leaving cards with no OPR. A page load only ever reads this (one cheap
+// Redis round trip, no external HTTP) - only the admin "Refresh OPR data"
+// action (src/lib/opr.ts) ever calls FTCScout and writes here, so a normal
+// request never pays for that network call.
+const OPR_PREFIX = "cad:opr:";
+const OPR_REFRESHED_AT_KEY = "cad:opr-refreshed-at"; // ISO timestamp of the last successful refresh
+
+export interface TeamOprInfo {
+  teamNumber: number;
+  opr: number | null;
+  teamName: string | null;
+  season: number | null;
+}
+
+export async function getOprForTeams(teamNumbers: number[]): Promise<Record<number, TeamOprInfo | null>> {
+  if (teamNumbers.length === 0) return {};
+  const redis = getRedis();
+  if (!redis) return {};
+  try {
+    const values = await redis.mget<(TeamOprInfo | null)[]>(...teamNumbers.map((n) => `${OPR_PREFIX}${n}`));
+    const result: Record<number, TeamOprInfo | null> = {};
+    teamNumbers.forEach((n, i) => {
+      result[n] = values[i] ?? null;
+    });
+    return result;
+  } catch (err) {
+    console.error("[store] Redis OPR read failed:", err);
+    return {};
+  }
+}
+
+export async function saveOprForTeams(results: TeamOprInfo[]): Promise<void> {
+  if (results.length === 0) return;
+  const redis = requireRedis();
+  const pipeline = redis.pipeline();
+  for (const r of results) pipeline.set(`${OPR_PREFIX}${r.teamNumber}`, r);
+  await pipeline.exec();
+}
+
+export async function getOprRefreshedAt(): Promise<string | null> {
+  const redis = getRedis();
+  if (!redis) return null;
+  try {
+    return (await redis.get<string>(OPR_REFRESHED_AT_KEY)) ?? null;
+  } catch (err) {
+    console.error("[store] Redis OPR refresh-time read failed:", err);
+    return null;
+  }
+}
+
+export async function setOprRefreshedAt(iso: string): Promise<void> {
+  await requireRedis().set(OPR_REFRESHED_AT_KEY, iso);
+}
+
 // The admin-managed category list. Seeded from the hardcoded MECHANISM_TAGS
 // the first time it's read, so it starts out identical to what the site
 // already showed; from then on Redis is the source of truth and MECHANISM_TAGS

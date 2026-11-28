@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import LibraryTabs from "@/components/LibraryTabs";
-import { getEntries, getViewCounts, getCategories } from "@/lib/store";
+import { getEntries, getViewCounts, getCategories, getOprForTeams } from "@/lib/store";
 import { getSeasonOptions, getPlatformOptions, getProgramOptions } from "@/lib/data";
 import { CAD_PLATFORMS, PROGRAMS } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
@@ -24,6 +24,12 @@ export default async function Home() {
   const cadEntries = entries.filter((e) => e.kind !== "resource");
   const resourceEntries = entries.filter((e) => e.kind === "resource");
   const [viewsById, categories] = await Promise.all([getViewCounts(cadEntries.map((e) => e.id)), getCategories()]);
+  // OPR is only ever read from the Redis cache here - never fetched from
+  // FTCScout on a page load (see src/lib/opr.ts / the admin refresh action).
+  const teamNumbers = [...new Set(cadEntries.filter((e) => e.teamNumber != null).map((e) => e.teamNumber as number))];
+  const oprByTeam = await getOprForTeams(teamNumbers);
+  const oprById: Record<string, number | null> = {};
+  for (const e of cadEntries) oprById[e.id] = e.teamNumber != null ? (oprByTeam[e.teamNumber]?.opr ?? null) : null;
   const seasonOptions = getSeasonOptions(cadEntries);
   // The category filter always shows the full admin-managed list, in admin
   // order, even for a category with 0 files right now (picking it just
@@ -39,6 +45,7 @@ export default async function Home() {
       <LibraryTabs
         cadEntries={cadEntries}
         viewsById={viewsById}
+        oprById={oprById}
         resourceEntries={resourceEntries}
         seasonOptions={seasonOptions}
         mechanismOptions={mechanismOptions}

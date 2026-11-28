@@ -8,6 +8,7 @@ import type { CadEntry } from "@/lib/types";
 export default function LibraryTabs({
   cadEntries,
   viewsById = {},
+  oprById = {},
   resourceEntries,
   seasonOptions,
   mechanismOptions,
@@ -16,6 +17,7 @@ export default function LibraryTabs({
 }: {
   cadEntries: CadEntry[];
   viewsById?: Record<string, number>;
+  oprById?: Record<string, number | null>;
   resourceEntries: CadEntry[];
   seasonOptions: string[];
   mechanismOptions: string[];
@@ -51,6 +53,7 @@ export default function LibraryTabs({
         <CadCatalog
           entries={cadEntries}
           viewsById={viewsById}
+          oprById={oprById}
           seasonOptions={seasonOptions}
           mechanismOptions={mechanismOptions}
           platformOptions={platformOptions}

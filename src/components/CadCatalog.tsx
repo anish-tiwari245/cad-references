@@ -18,6 +18,7 @@ function toggleInSet(set: Set<string>, value: string): Set<string> {
 export default function CadCatalog({
   entries,
   viewsById = {},
+  oprById = {},
   seasonOptions,
   mechanismOptions,
   platformOptions,
@@ -25,6 +26,7 @@ export default function CadCatalog({
 }: {
   entries: CadEntry[];
   viewsById?: Record<string, number>;
+  oprById?: Record<string, number | null>;
   seasonOptions: string[];
   mechanismOptions: string[];
   platformOptions: string[];
@@ -64,9 +66,18 @@ export default function CadCatalog({
     if (sortBy === "views") next.sort((a, b) => (viewsById[b.id] ?? 0) - (viewsById[a.id] ?? 0));
     else if (sortBy === "season-new") next.sort((a, b) => seasonSortKey(b.program, b.season) - seasonSortKey(a.program, a.season));
     else if (sortBy === "season-old") next.sort((a, b) => seasonSortKey(a.program, a.season) - seasonSortKey(b.program, b.season));
-    else if (sortBy === "az") next.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sortBy === "opr")
+      next.sort((a, b) => {
+        const oa = oprById[a.id];
+        const ob = oprById[b.id];
+        // No team number or no cached OPR: push to the bottom, in either order.
+        if (oa == null && ob == null) return 0;
+        if (oa == null) return 1;
+        if (ob == null) return -1;
+        return ob - oa;
+      });
     return next;
-  }, [filtered, sortBy, viewsById]);
+  }, [filtered, sortBy, viewsById, oprById]);
 
   const favoritedCount = useMemo(() => entries.filter((e) => favorites.has(e.id)).length, [entries, favorites]);
 
@@ -146,7 +157,7 @@ export default function CadCatalog({
             </p>
             <SortMenu value={sortBy} onChange={setSortBy} />
           </div>
-          <CadGrid entries={sorted} viewsById={viewsById} />
+          <CadGrid entries={sorted} viewsById={viewsById} oprById={oprById} />
         </div>
       </div>
 

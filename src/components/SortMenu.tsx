@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export type SortOption = "default" | "views" | "season-new" | "season-old" | "az";
+export type SortOption = "default" | "views" | "season-new" | "season-old" | "opr";
 
 const OPTIONS: { value: SortOption; label: string }[] = [
   { value: "views", label: "Most viewed" },
   { value: "season-new", label: "Newest season" },
   { value: "season-old", label: "Oldest season" },
-  { value: "az", label: "A to Z" },
+  { value: "opr", label: "Highest OPR" },
 ];
 
 // Closed by default. Picking the already-active option clears it back to

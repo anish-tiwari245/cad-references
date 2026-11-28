@@ -26,7 +26,7 @@ function Badge({
 
 const MAX_SECONDARY_TAGS = 3;
 
-export default function CadCard({ entry, views = 0 }: { entry: CadEntry; views?: number }) {
+export default function CadCard({ entry, views = 0, opr = null }: { entry: CadEntry; views?: number; opr?: number | null }) {
   const secondaryTags = entry.tags.filter((t) => t !== entry.primaryCategory);
   const visibleTags = secondaryTags.slice(0, MAX_SECONDARY_TAGS);
   const hiddenTags = secondaryTags.slice(MAX_SECONDARY_TAGS);
@@ -62,6 +62,7 @@ export default function CadCard({ entry, views = 0 }: { entry: CadEntry; views?:
           <Badge tone={entry.program === "FRC" ? "accent" : "neutral"}>{entry.program}</Badge>
           <Badge>{formatSeasonLabel(entry.season)}</Badge>
           <Badge>{entry.primaryCategory}</Badge>
+          {opr != null && <Badge>OPR {opr.toFixed(1)}</Badge>}
         </div>
 
         {secondaryTags.length > 0 && (

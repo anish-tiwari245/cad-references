@@ -22,6 +22,7 @@ export interface CadEntry {
   cadPlatform: CadPlatform;
   needsReview: boolean;
   reviewReason: string | null;
+  teamNumber: number | null;
 }
 
 export interface PendingSubmission {

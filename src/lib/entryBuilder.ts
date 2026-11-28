@@ -8,6 +8,7 @@ import {
   cleanProgram,
   cleanSeason,
   cleanTags,
+  cleanTeamNumber,
   normalizeUrl,
 } from "./validation";
 import type { CadEntry, EntryKind } from "./types";
@@ -45,12 +46,14 @@ export async function buildEntry(
   // mechanism, so they carry no tags and no "Full Robot"-style badge.
   const tagsInput = kind === "resource" ? [] : cleanTags(body.tags, categories);
   const cadPlatform = cleanPlatform(body.cadPlatform);
+  const teamNumber = cleanTeamNumber(body.teamNumber);
 
   if (!url) return fail("CAD link is not a valid http(s) URL.");
   if (!program) return fail("Program must be FTC or FRC.");
   if (!season) return fail("Season is not valid for that program.");
   if (kind === "cad" && !tagsInput) return fail("Pick at least one valid tag.");
   if (!cadPlatform) return fail("CAD platform is not valid.");
+  if (teamNumber === undefined) return fail("Team number must be a positive whole number (up to 5 digits).");
 
   // Thumbnail is either the image we fetched from Onshape for this id (a
   // relative /api/thumb path) or an external http(s) URL.
@@ -93,6 +96,7 @@ export async function buildEntry(
       cadPlatform,
       needsReview: false,
       reviewReason: null,
+      teamNumber,
     },
   };
 }
